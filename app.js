@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-document.documentElement.classList.add('js')
+
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'),flat=matchMedia('(max-height:630px)')
 const menu=$('#menu'),nav=$('nav')
 function toggle(open){
@@ -24,6 +24,12 @@ all('.tool>*,details,.intro>*,.send>*,footer a,footer p,.turn').forEach((el,i)=>
  el.style.setProperty('--delay',(i%3)*70+'ms');reveal.observe(el)
 })
 const video=$('video'),spin=$('.spin')
+const warmVideo = new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return
+  video.preload = 'metadata'
+  observer.disconnect()
+}, {rootMargin:'600px 0px'})
+warmVideo.observe(spin)
 let manual=false,dragStart,angle=0,dragged=false
 function seek(f){
  if(!video.duration||!Number.isFinite(f))return
@@ -180,7 +186,8 @@ function openingShot(now) {
   header.inert=progress>.16
   about.inert=!reduced.matches && progress<.9
   // Keep the portrait under the aperture until its normal scroll position takes over.
-  about.style.transform=(!reduced.matches && scrollY<distance)
+  about.style.visibility=(!reduced.matches && progress<.86) ? 'hidden' : 'visible'
+  about.style.transform=(!reduced.matches && progress>=.86 && scrollY<distance)
     ? 'translateY('+(scrollY-distance)+'px)' : 'none'
   about.style.setProperty('--drift',((1-shown)*42)+'px')
   if(reduced.matches) about.style.setProperty('--drift','0px')
