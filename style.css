@@ -170,96 +170,6 @@ details[open] summary,.cycle h2{color:#ff4451}
  .bio em{display:inline}
 }
 
-/* The plate and tagline share native coordinates. Only the lettering is projected. */
-.film {
-  --plate: min(100vw, 177.683svh);
-  --title: calc(var(--plate) * .521531);
-  --left: calc(50% - var(--plate) * .22488);
-  --top: calc(50% - var(--plate) * .06609);
-  position: relative;
-  isolation: isolate;
-  background: #050404;
-}
-.stage {
-  height:100svh;
-  min-height:0;
-  position:relative;
-  display:grid;
-  place-items:end center;
-  pointer-events:none;
-}
-.cinema, .lights, #metal, .cinema::before, .cinema::after {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-}
-.cinema {background:#050303; overflow:hidden}
-.cinema::before {
-  content:"";
-  background:center/cover url(assets/academia.webp);
-  filter:blur(30px) brightness(.48);opacity:var(--ambient,1);
-  scale:1.15;
-}
-.frame {
-  position:absolute;
-  width:var(--plate);
-  aspect-ratio:1672/941;
-  left:50%;
-  top:50%;
-  translate:-50% -50%;
-}
-.art {width:100%;height:100%}
-.lights {
-  background:radial-gradient(ellipse at 86% 17%,#ff130037,transparent 28%),
-    radial-gradient(ellipse at 36% 3%,#fff3e527,transparent 28%),
-    radial-gradient(ellipse at 72% 86%,#ff270023,transparent 32%);
-  mix-blend-mode:screen;
-  transition:translate .8s;
-  translate:calc(var(--x,0)*4%) calc(var(--y,0)*4%);
-  animation:light-pass 6s infinite alternate ease-in-out;
-}
-@keyframes light-pass {
-  from {opacity:.22;transform:translateX(-3%)}
-  to {opacity:.9;transform:translateX(3%)}
-}
-.baseline,.lettering {
-  position:absolute;
-  left:var(--left);
-  top:var(--top);
-  width:var(--title);
-  height:auto;
-  transform-origin:38.303% 33.036%;
-}
-.cinema::after {
-  content:"";
-  background:linear-gradient(transparent 70%,#0008);
-}
-.offer,.expand {pointer-events:auto}
-.offer {margin-bottom:max(4svh,env(safe-area-inset-bottom));background:#090505ad;padding-left:18px}
-.offer .btn {align-self:stretch}
-.expand {
-  position:absolute;
-  z-index:2;
-  bottom:4svh;
-  right:var(--pad);
-  width:44px;
-  height:44px;
-  justify-content:center;
-}
-.expand span {
-  width:19px;
-  height:19px;
-  border:2px solid currentColor;
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 64%,100% 64%,100% 36%,0 36%,0 0,36% 0,36% 100%,64% 100%,64% 0,0 0);
-}
-.expand[aria-pressed=true] span{clip-path:none;transform:scale(.66)}
-.full .offer,.full .lights,body:has(.full) header{visibility:hidden}
-.full .cinema::after,.full .cinema::before{display:none}
-#metal{display:none}
-.enhanced #metal{display:block}
-.enhanced .lettering{visibility:hidden}
 #sobre {position:relative}
 #sobre figure {pointer-events:auto}
 #mfit {overflow:clip}
@@ -286,92 +196,35 @@ nav a:is(:hover,:focus-visible):before{transform:scaleX(1)}
 .photos{background:#090707}
 .cycle h2 {font:700 clamp(24px,2.2vw,48px)/1 Barlow;text-transform:uppercase}
 #consultoria {background:#110e0e}
-@media (prefers-reduced-motion:no-preference){
-  .js .opening {position:sticky;top:0;z-index:2;pointer-events:none}
-  .js #sobre {margin-top:115svh}
-  .js .stage :is(.offer,.expand) {opacity:var(--controls,1)}
-  .js .stage:has(:focus-visible) .offer{opacity:1}
-  .js .portrait-panel {will-change:transform}
-  .js .portrait-panel .bio {translate:0 var(--drift,0)}
-  .js .stage[inert] :is(.offer,.expand){pointer-events:none}
+header{width:100%;padding-inline:5vw;background:linear-gradient(#000b,transparent)}
+.talk{margin-left:auto}
+.campaign{position:relative;isolation:isolate;overflow:hidden;background:#030303;min-height:max(100svh,480px);display:grid;align-items:center;padding:96px 6vw 40px}
+.campaign-frame{position:absolute;inset:0;container-type:size;overflow:hidden;z-index:-2;--focus:72%}
+.campaign-photo{position:absolute;width:max(100%,177.6855cqh);height:auto;aspect-ratio:1672/941;left:var(--focus);top:10%;translate:calc(-1 * var(--focus)) -10%;transform-origin:70% 37%}
+.campaign:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000a,transparent 53%),linear-gradient(0deg,#000,transparent 16%)}
+.campaign-copy{width:max-content;color:white}
+.campaign-copy p{display:flex;align-items:center;gap:1em;font:700 clamp(10px,1vw,16px)/1.4 Inter,sans-serif;text-transform:uppercase;letter-spacing:.15em}
+.campaign-copy p:before{content:"";width:2.6em;height:3px;background:#f01023}
+#coach{font-size:min(14vw,22svh);line-height:.79;letter-spacing:-.04em;margin:.17em 0 .24em -.015em;transform:skewX(-6deg);color:#ddd;background:linear-gradient(165deg,#fff 9%,#a8acb2 36%,#fff 51%,#d3d5d9 70%,#858991);background-clip:text;-webkit-text-fill-color:transparent;padding:0 .08em .06em 0}
+.campaign .btn{gap:2.6em;background:#d6071b;min-height:50px}
+.campaign .btn:hover{background:#fb1026}
+@media(max-aspect-ratio:11/10){
+ header{justify-content:space-between;background:#030303}
+ .campaign{align-items:end;padding:0 7vw max(5svh,26px);min-height:max(100svh,640px)}
+ .campaign-frame{top:64px;height:64%;--focus:81%}
+ .campaign:after{background:linear-gradient(0deg,#030303 27%,transparent 52%)}
+ #coach{font-size:min(23vw,12svh);line-height:.83}
+ .campaign-copy p{letter-spacing:.11em}
 }
-@media (max-aspect-ratio:11/10) {
-  header {width:100%;justify-content:space-between;background:#060303}
-  .stage:not(.full) {
-    --portrait:min(100vw, 57svh);
-    --title:min(96vw,82svh);
-    --left:calc(50% - var(--title)*.5);
-    --top:calc(34svh + var(--portrait)*.47);
-  }
-  .stage:not(.full) .frame {
-    width:var(--portrait);
-    aspect-ratio:1.06;
-    top:30svh;
-    translate:-50% -50%;
-    overflow:hidden;
-    mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);
-  }
-  .stage:not(.full) .art {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:left;
-    mask-image:linear-gradient(90deg,#000 44%,transparent 54%);
-  }
-  .stage:not(.full) .trainer {
-    position:absolute;inset:0;
-    background:url(assets/academia.webp) right center/cover;
-    mask-image:linear-gradient(90deg,transparent 45%,#000 54%);
-  }
-  .stage:not(.full) .cinema::before{opacity:calc(var(--ambient,1)*.55)}
-  .offer{flex-direction:column;gap:2svh;text-align:center;padding:0;background:transparent;margin-bottom:6svh}
-  .expand{bottom:6svh}
-  .offer .btn{min-height:44px;padding:13px 16px}
-  .offer p{font-size:clamp(20px,3svh,30px)}
-  .expand{right:6px}
+@media(max-height:540px) and (orientation:landscape){
+ header{padding-block:0}
+ header img{width:36px;height:36px}
+ .campaign{min-height:max(100svh,335px);padding-block:54px 12px}
+ .campaign .btn{font-size:12px;min-height:44px;padding:12px}
+ #coach{font-size:min(14vw,21svh)}
 }
-@media (max-aspect-ratio:11/10) and (min-aspect-ratio:3/5) {
-  .stage:not(.full) {--portrait:50svh;--title:min(95vw,70svh);--top:55svh}
-  .stage:not(.full) .frame{top:31svh}
-  .offer{margin-bottom:3svh}
-  .expand{bottom:3svh}
+@media(prefers-reduced-motion:no-preference){
+ .campaign-copy{animation:campaign-in .85s var(--ease) backwards}
+ @keyframes campaign-in{from{opacity:0;translate:0 15px}}
 }
-@media (max-width:355px){.offer .btn{gap:12px;font-size:12px}}
-@media (max-height:630px) and (orientation:landscape) {
-  header {padding-block:0}
-  header img {width:34px;height:34px}
-  .offer p{font-size:17px}
-  .offer .btn{font-size:12px;min-height:40px;padding:10px}
-  .expand{bottom:2svh}
-}
-@media (max-height:520px) and (max-aspect-ratio:11/10) {
-  .offer p{display:none}
-  .offer .btn{font-size:11px;min-height:34px;padding:8px}
-}
-@media (prefers-reduced-motion:reduce) {
-  .lights{animation:none;opacity:.35}
-  #metal{display:none}
-  .stage .lettering{visibility:visible}
-}
-
-
-
-@media (max-width:740px) and (max-height:720px) and (orientation:portrait) {
-  .offer {margin-bottom:3svh}
-  .expand {bottom:3svh}
-  .stage:not(.full){--top:55svh;--title:min(94vw,66svh)}
-}
-@media (max-width:740px) and (orientation:landscape) {
-  .offer{gap:10px}
-  .offer p{font-size:15px}
-  .offer p span{font-size:12px}
-}
-@media (min-width:741px) and (max-width:1000px){
-  header{gap:18px}
-  header nav{gap:14px}
-  header nav,.talk{font-size:13px}
-}
-@media (prefers-reduced-motion:no-preference){
-  .js .portrait-panel figure img{transition:translate .5s var(--ease)}
-  .stage:not(.enhanced) .lettering {will-change:transform}
-}
+@media(forced-colors:active){#coach{-webkit-text-fill-color:currentColor}}

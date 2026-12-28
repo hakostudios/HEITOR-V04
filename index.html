@@ -11,11 +11,10 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="assets/h.webp">
 <link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/academia.webp" as="image">
-<link rel="preload" href="assets/heitor-felipe.webp" as="image">
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="config.js?v=6"></script><script defer src="metal.js"></script>
-<script defer src="app.js?v=6.1"></script>
+<link rel="preload" href="assets/campanha.png" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=06.01">
+<script defer src="config.js?v=6"></script>
+<script defer src="app.js?v=06.01"></script>
 </head>
 <body>
 <a class="skip" href="#sobre">Pular abertura</a>
@@ -27,26 +26,42 @@
 </header>
 <main>
 <div class="film" id="inicio">
-<section class="opening">
-<div class="stage">
-<h1 class="sr">Heitor Felipe — Training &amp; Performance</h1>
-<div class="cinema">
-  <div class="frame">
-    <img class="art" src="assets/academia.webp" width="1672" height="941" fetchpriority="high" alt="Heitor Felipe acompanha uma aluna na academia sob o símbolo HF vermelho">
-    <div class="trainer" aria-hidden="true"></div>
-    <div class="lights" aria-hidden="true"></div>
+<section class="campaign" aria-labelledby="coach">
+  <div class="campaign-frame"><svg class="campaign-photo" viewBox="0 0 1672 941" role="img" aria-label="Heitor Felipe em primeiro plano com o monograma HF vermelho na parede" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="edge"><feGaussianBlur stdDeviation="1.2"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="grade" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values=".78"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="1.08" intercept="-.022"/>
+      <feFuncG type="linear" slope=".98" intercept="-.024"/>
+      <feFuncB type="linear" slope=".94" intercept="-.025"/>
+    </feComponentTransfer>
+  </filter>
+  <mask id="head">
+    <path fill="white" filter="url(#edge)" d="M271 181 C267 143 279 106 304 74 C324 48 350 39 381 40 C430 40 460 65 473 147 Q489 139 499 158 L505 176 Q531 220 517 286 L470 369 L306 391 L254 264 L279 227Z"/>
+  </mask>
+  <mask id="arm">
+    <path fill="white" filter="url(#edge)" d="M117 570 L143 623 Q125 707 111 763 L78 867 L180 866 L205 741 L241 653 L249 575Z"/>
+  </mask>
+  <image id="source" width="1066" height="1549" href="assets/heitor-treino.jpeg"/>
+</defs>
+<image width="1672" height="941" href="assets/campanha.png"/>
+<path fill="#080709" filter="url(#soft)" d="M1008 236 Q1006 85 1175 80 Q1319 83 1310 220 L1353 264 L1390 451 L1307 555 L1090 577 L1008 413Z"/>
+<g transform="translate(602 10) scale(1.5)" mask="url(#head)">
+  <use href="#source" filter="url(#grade)"/>
+</g>
+<path fill="#070608" filter="url(#soft)" d="M855 756 L1020 786 L990 970 L751 967Z"/>
+<g transform="translate(646 -88) scale(1.43)" mask="url(#arm)">
+  <use href="#source" filter="url(#grade)"/>
+</g>
+  </svg></div>
+  <div class="campaign-copy">
+    <p>Consultoria esportiva online</p>
+    <h1 id="coach">Heitor<br>Felipe</h1>
+    <a class="btn" href="#mfit">Conheça o método <span aria-hidden="true">↓</span></a>
   </div>
-  <img class="baseline" src="assets/performance.webp" alt="" width="872" height="224">
-</div>
-<img class="lettering" src="assets/heitor-felipe.webp" alt="" width="872" height="224" fetchpriority="high">
-<canvas id="metal" aria-hidden="true"></canvas>
-<div class="offer">
-  <p>Consultoria esportiva online <span>Treino revisto a cada 15 dias</span></p>
-  <a class="btn" href="#mfit">Conheça o método <span aria-hidden="true">↓</span></a>
-</div>
-<button class="expand" aria-label="Ver composição completa" aria-pressed="false"><span aria-hidden="true"></span></button>
-
-</div>
 </section>
 <section id="sobre"><div class="portrait-panel">
 <div class="bio">
