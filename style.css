@@ -229,43 +229,16 @@ header{width:100%;padding-inline:5vw;background:linear-gradient(#000b,transparen
 }
 @media(forced-colors:active){#coach{-webkit-text-fill-color:currentColor}}
 
-/* A câmera acompanha a rolagem. O corte atravessa a tela no eixo do título. */
-.training,.shutter,.flare,.track{display:none;pointer-events:none}
 @media (prefers-reduced-motion:no-preference) and (min-height:631px){
- .js .take{height:245svh;min-height:900px}
- .js .campaign{position:sticky;top:0;height:max(100svh,640px);--dolly:1;--exit:0;--blade:125%;--beam:-55%;--wide:0;--advance:0}
- .campaign-frame{animation:focus-in 1.65s cubic-bezier(.16,.78,.26,1) backwards;transform-origin:70% 34%}
- @keyframes focus-in{from{transform:scale(1.16);opacity:.36}}
- .campaign-photo{transform:scale(var(--dolly))}
- .campaign-copy{transform-origin:left center;transform:translateX(calc(-18% * var(--exit))) scale(calc(1 + .19 * var(--exit)));opacity:calc(1 - var(--exit))}
+ .campaign-frame{animation:focus-in 1.6s cubic-bezier(.16,.78,.26,1) backwards;transform-origin:70% 34%}
+ @keyframes focus-in{from{transform:scale(1.075);opacity:.65}}
+ .flare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(107deg,transparent 32%,#ef102528 45%,#ffccba16 50%,transparent 60%);transform:translateX(var(--beam,-66%));animation:light 1.65s var(--ease) backwards}
+ @keyframes light{from{transform:translateX(70%)}}
  #coach{background-size:100% 160%;background-position:0 54%;animation:silver 2s var(--ease) backwards}
  @keyframes silver{from{background-position:0 180%}}
- .flare{display:block;position:absolute;inset:0;mix-blend-mode:screen;background:linear-gradient(107deg,transparent 35%,#fa001842 48%,#ffccba21 50%,transparent 58%);transform:translateX(var(--beam));animation:light 1.65s var(--ease) backwards}
- @keyframes light{from{transform:translateX(70%)}}
- .training{display:block;position:absolute;inset:0;background:#09090a;overflow:hidden;visibility:hidden;clip-path:polygon(calc(var(--blade) + 9%) 0,100% 0,100% 100%,calc(var(--blade) - 9%) 100%)}
- .negative{position:absolute;inset:0 0 0 38%;overflow:hidden}
- .negative img{width:100%;height:100%;object-position:50% 1%;filter:grayscale(1) contrast(1.15);transform-origin:38% 6%;transform:scale(calc(1.4 - .4 * var(--wide)))}
- .negative:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09090a,transparent 33%),linear-gradient(0deg,#09090a,transparent 28%),linear-gradient(128deg,#ef10255e,transparent 48%)}
- .signature{position:absolute;top:50%;left:5%;font:700 min(13vw,21svh)/.8 Barlow,sans-serif;color:#e6e6e7;letter-spacing:-.045em;text-transform:uppercase;transform:translate(calc(5% - 5% * var(--wide)),-50%) skewX(-8deg)}
- .signature strong{color:var(--red)}
- .shutter{display:block;position:absolute;inset:0;background:linear-gradient(157deg,#530006 17%,#fd0d25 43%,#ff653f 48%,#ef1025 58%,#70000a 81%);clip-path:polygon(calc(var(--blade) + 3%) 0,calc(var(--blade) + 10%) 0,calc(var(--blade) - 8%) 100%,calc(var(--blade) - 15%) 100%)}
- .track{display:block;position:absolute;bottom:0;left:0;width:100%;height:3px;background:#ffffff14}
- .track i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--advance))}
 }
-@media (max-aspect-ratio:11/10) and (min-height:631px){
- .negative{inset:0 0 17%}
- .negative:after{background:linear-gradient(0deg,#09090a,transparent 40%),linear-gradient(120deg,#ef102544,transparent 50%)}
- .signature{top:auto;bottom:8%;left:7%;font-size:min(21vw,14svh);transform:translateX(calc(16% - 16% * var(--wide))) skewX(-8deg)}
-}
-
 @media (max-height:630px) and (orientation:portrait){
  .campaign{min-height:max(100svh,515px);padding-bottom:20px}
  .campaign-frame{top:60px;height:64%}
  .campaign .btn{min-height:44px;padding:12px 16px;font-size:14px}
-}
-@media (prefers-reduced-motion:no-preference) and (min-height:631px){
- .shutter:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#252628 17%,#fff 37%,#747678 41%,#141416 51%,#fff 69%,#424246 75%);clip-path:polygon(calc(var(--blade) + 8.8%) 0,100% 0,100% 100%,calc(var(--blade) - 9.2%) 100%)}
-}
-@media (pointer:fine) and (min-aspect-ratio:11/10) and (prefers-reduced-motion:no-preference) and (min-height:631px){
- .campaign-frame{inset:-1%;translate:var(--pan,0px) var(--tilt,0px);transition:translate .8s var(--ease)}
 }
