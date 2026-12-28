@@ -39,21 +39,27 @@
       <feFuncB type="linear" slope=".94" intercept="-.025"/>
     </feComponentTransfer>
   </filter>
+  <linearGradient id="collar" x2="0" y2="1">
+    <stop offset=".84" stop-color="white"/><stop offset="1" stop-color="black"/>
+  </linearGradient>
+  <linearGradient id="sleeve" x2="0" y2="1">
+    <stop stop-color="black"/><stop offset=".18" stop-color="white"/>
+  </linearGradient>
   <mask id="head">
-    <path fill="white" filter="url(#edge)" d="M271 181 C267 143 279 106 304 74 C324 48 350 39 381 40 C430 40 460 65 473 147 Q489 139 499 158 L505 176 Q531 220 517 286 L470 369 L306 391 L254 264 L279 227Z"/>
+    <path fill="url(#collar)" filter="url(#edge)" d="M271 181 C267 143 279 106 304 74 C324 48 350 39 381 40 C430 40 460 65 473 148 Q489 143 499 158 L505 176 Q531 220 517 286 L470 369 L306 391 L254 264 L279 227Z"/>
   </mask>
   <mask id="arm">
-    <path fill="white" filter="url(#edge)" d="M117 570 L143 623 Q125 707 111 763 L78 867 L180 866 L205 741 L241 653 L249 575Z"/>
+    <path fill="url(#sleeve)" filter="url(#edge)" d="M162 564 L150 620 Q125 707 111 763 L78 867 L180 866 L205 741 L241 653 L249 575Z"/>
   </mask>
   <image id="source" width="1066" height="1549" href="assets/heitor-treino.jpeg"/>
 </defs>
 <image width="1672" height="941" href="assets/campanha.png"/>
-<path fill="#080709" filter="url(#soft)" d="M1008 236 Q1006 85 1175 80 Q1319 83 1310 220 L1353 264 L1390 451 L1307 555 L1090 577 L1008 413Z"/>
-<g transform="translate(602 10) scale(1.5)" mask="url(#head)">
+<path fill="#080709" filter="url(#soft)" d="M1001 236 Q1006 85 1175 80 Q1300 83 1317 205 L1353 264 L1390 451 L1307 555 L1090 577 L1008 413Z"/>
+<g transform="translate(580 5) scale(1.56)" mask="url(#head)">
   <use href="#source" filter="url(#grade)"/>
 </g>
-<path fill="#070608" filter="url(#soft)" d="M855 756 L1020 786 L990 970 L751 967Z"/>
-<g transform="translate(646 -88) scale(1.43)" mask="url(#arm)">
+<path fill="#070608" filter="url(#soft)" d="M839 779 L991 814 L986 970 L741 966Z"/>
+<g transform="translate(610 -110) scale(1.43)" mask="url(#arm)">
   <use href="#source" filter="url(#grade)"/>
 </g>
   </svg></div>
