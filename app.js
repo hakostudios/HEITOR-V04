@@ -62,7 +62,35 @@ controls.forEach((b,i)=>b.onclick=()=>{
  const y=scene.offsetTop+(scene.offsetHeight-$('.pinned').offsetHeight)*(last+(i?1:-1)+.5)/3
  scrollTo({top:y,behavior:'smooth'})
 })
-const shot=$('.campaign-photo')
+const take=$('.take'), stage=$('.campaign'), copyIntro=$('.campaign-copy')
+const training=$('.training')
+const ease=x=>x*x*(3-2*x)
+stage.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||reduced.matches)return
+ stage.style.setProperty('--pan',(0.5-e.clientX/innerWidth)*14+'px')
+ stage.style.setProperty('--tilt',(0.5-e.clientY/innerHeight)*9+'px')
+})
+stage.addEventListener('pointerleave',()=>{
+ stage.style.removeProperty('--pan')
+ stage.style.removeProperty('--tilt')
+})
+function expose(still){
+ const bounds=take.getBoundingClientRect()
+ const length=bounds.height-stage.offsetHeight
+ const t=still||length<=0?0:clamp(-bounds.top/length)
+ const cut=ease(clamp((t-.23)/.46))
+ const exit=ease(clamp((t-.06)/.32))
+ const wide=ease(clamp((t-.26)/.74))
+ const set=(key,value)=>stage.style.setProperty('--'+key,value)
+ set('dolly',1+.24*ease(clamp(t/.6)))
+ set('exit',exit)
+ set('beam',(t*230-55)+'%')
+ set('blade',(125-250*cut)+'%')
+ set('wide',wide)
+ set('advance',t)
+ training.style.visibility=t<=.23?'hidden':'visible'
+ copyIntro.inert=exit>.95
+}
 for(const area of [$('figure'),$('.reel'),$('.photos')]){
  area.addEventListener('pointermove',event=>{
   if(reduced.matches || event.pointerType!=='mouse')return
@@ -81,8 +109,7 @@ function frame(now){
  const vh=innerHeight,still=flat.matches||reduced.matches
  scene.classList.toggle('is-live',!still)
  scene.classList.toggle('is-rest',still)
- const travel=still?0:clamp(scrollY/vh)
- shot.style.transform='scale('+(1+travel*.055)+')'
+ expose(still)
  $('.reel').style.setProperty('--pitch',still?'0deg':(spin.getBoundingClientRect().top/vh-.3)*18+'deg')
  const box=scene.getBoundingClientRect()
  const pos=still?0:clamp(-box.top/Math.max(1,box.height-$('.pinned').offsetHeight))

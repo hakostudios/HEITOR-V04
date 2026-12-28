@@ -12,9 +12,9 @@
 <link rel="icon" href="assets/h.webp">
 <link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/campanha.png" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=06.01">
+<link rel="stylesheet" href="style.css?v=06.04">
 <script defer src="config.js?v=6"></script>
-<script defer src="app.js?v=06.01"></script>
+<script defer src="app.js?v=06.04"></script>
 </head>
 <body>
 <a class="skip" href="#sobre">Pular abertura</a>
@@ -26,7 +26,7 @@
 </header>
 <main>
 <div class="film" id="inicio">
-<section class="campaign" aria-labelledby="coach">
+<div class="take"><section class="campaign" aria-labelledby="coach">
   <div class="campaign-frame"><svg class="campaign-photo" viewBox="0 0 1672 941" role="img" aria-label="Heitor Felipe em primeiro plano com o monograma HF vermelho na parede" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <filter id="edge"><feGaussianBlur stdDeviation="1.2"/></filter>
@@ -62,13 +62,19 @@
 <g transform="translate(610 -110) scale(1.43)" mask="url(#arm)">
   <use href="#source" filter="url(#grade)"/>
 </g>
-  </svg></div>
+  </svg><div class="flare"></div></div>
   <div class="campaign-copy">
     <p>Consultoria esportiva online</p>
     <h1 id="coach">Heitor<br>Felipe</h1>
     <a class="btn" href="#mfit">Conheça o método <span aria-hidden="true">↓</span></a>
   </div>
-</section>
+  <div class="training" aria-hidden="true">
+    <div class="negative"><img src="assets/heitor-treino.jpeg" width="1066" height="1549" alt=""></div>
+    <div class="signature" lang="en">Built by<br><strong>discipline.</strong></div>
+  </div>
+  <div class="shutter" aria-hidden="true"></div>
+  <div class="track" aria-hidden="true"><i></i></div>
+</section></div>
 <section id="sobre"><div class="portrait-panel">
 <div class="bio">
 <h2>Quem é <em>Heitor</em></h2>
