@@ -1,2 +1,2 @@
-﻿// Número profissional com DDI e DDD, somente dígitos. Deixe vazio para o modo de prévia.
-window.heitorWhatsApp = "";
+// WhatsApp profissional com DDI e DDD. Vazio abre a escolha do contato.
+window.heitorWhatsApp = "5511952313921";
