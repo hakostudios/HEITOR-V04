@@ -23,7 +23,7 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
 all('.tool>*,details,.intro>*,.send>*,footer a,footer p,.turn').forEach((el,i)=>{
  el.style.setProperty('--delay',(i%3)*70+'ms');reveal.observe(el)
 })
-const video=$('video'),spin=$('.spin')
+const video=$('.spin video'),spin=$('.spin')
 const warmVideo = new IntersectionObserver(([entry], observer) => {
   if (!entry.isIntersecting) return
   video.preload = 'metadata'
@@ -62,7 +62,22 @@ controls.forEach((b,i)=>b.onclick=()=>{
  const y=scene.offsetTop+(scene.offsetHeight-$('.pinned').offsetHeight)*(last+(i?1:-1)+.5)/3
  scrollTo({top:y,behavior:'smooth'})
 })
-const shot=$('.campaign-photo')
+const stage=$('.campaign'), introPanel=$('.portrait-panel'), sprint=$('.sprint')
+const camera=window.setupCamera?.(stage,introPanel,schedule)
+const film=$('#player'), movie=$('#player video'), opener=$('.play')
+opener.onclick=()=>{
+ film.showModal()
+ if(!movie.hasAttribute('src'))movie.src='assets/heitor.mp4'
+ if(movie.readyState)movie.currentTime=0
+ movie.play().catch(()=>{})
+}
+movie.onerror=()=>{film.querySelector('a').hidden=false}
+film.querySelector('button').onclick=()=>film.close()
+film.onclick=e=>{if(e.target===film)film.close()}
+film.onclose=()=>{
+ movie.pause()
+ opener.focus({preventScroll:true})
+}
 for(const area of [$('figure'),$('.reel'),$('.photos')]){
  area.addEventListener('pointermove',event=>{
   if(reduced.matches || event.pointerType!=='mouse')return
@@ -81,15 +96,20 @@ function frame(now){
  const vh=innerHeight,still=flat.matches||reduced.matches
  scene.classList.toggle('is-live',!still)
  scene.classList.toggle('is-rest',still)
- const travel=still?0:clamp(scrollY/vh)
- shot.style.transform='scale('+(1+travel*.095)+')'
- shot.parentElement.style.setProperty('--beam',(-66+travel*180)+'%')
+ camera?.render(still,now)
+ const run=sprint.getBoundingClientRect()
+ if(run.top<vh&&run.bottom>0){
+  const through=still ? .5 : clamp((vh-run.top)/(vh+run.height))
+  sprint.style.setProperty('--pace',through-.5)
+ }
  $('.reel').style.setProperty('--pitch',still?'0deg':(spin.getBoundingClientRect().top/vh-.3)*18+'deg')
  const box=scene.getBoundingClientRect()
  const pos=still?0:clamp(-box.top/Math.max(1,box.height-$('.pinned').offsetHeight))
  const index=Math.min(2,Math.floor(pos*3))
  if(last!==index){
-  last=index;controls[0].disabled=index===0;controls[1].disabled=index===2
+  last=index
+  $('.counter b').textContent='0'+(index+1)
+  controls[0].disabled=index===0;controls[1].disabled=index===2
   panels.forEach((el,i)=>{el.classList.toggle('current',i===index);photos[i].style.opacity=i===index?1:0})
  }
  photos[index].style.transform='scale('+(1+pos*.12)+')'
@@ -100,7 +120,7 @@ function frame(now){
  const offset=clamp((vh-box.top)/vh)
  $('.photos').style.clipPath=still?'none':'inset('+((1-offset)*18)+'% 0 0 0)'
  const r=spin.getBoundingClientRect()
- if(!manual&&!still&&r.top<vh&&r.bottom>0)seek((vh-r.top)/(vh+r.height)-.5)
+ if(!manual&&!still&&r.top<vh&&r.bottom>0)seek(clamp((vh-r.top)/(vh+r.height)-.4)*.28)
 }
 function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',schedule,{passive:true})
@@ -120,15 +140,29 @@ if(connected){
  statusLine.textContent='Você pode revisar a mensagem antes de enviar.'
 }
 const hint=statusLine.textContent
+function compose(){
+ const count=$('.days [aria-pressed=true]')?.textContent
+ const goal=$('.goals [aria-pressed=true]')?.textContent.toLowerCase()
+ const days=count?' Tenho '+count+(count==='1'?' dia':' dias')+' por semana para treinar.':''
+ const aim=goal?' Meu objetivo é '+goal+'.':''
+ message.textContent=goal||count?'Olá, Heitor!'+days+aim+' Como funciona a consultoria online?':original
+ setContactLink()
+ statusLine.textContent=hint
+}
+for(const choice of all('.goals button')){
+ choice.onclick=()=>{
+  const active=choice.getAttribute('aria-pressed')==='false'
+  all('.goals button').forEach(el=>el.setAttribute('aria-pressed',el===choice&&active))
+  compose()
+ }
+}
 for(let n=1;n<=7;n++){
  const b=document.createElement('button')
  b.textContent=n;b.setAttribute('aria-label',n+(n===1?' dia':' dias')+' por semana');b.setAttribute('aria-pressed',false)
  b.onclick=()=>{
   const active=b.getAttribute('aria-pressed')==='false'
   all('.days button').forEach(el=>el.setAttribute('aria-pressed',el===b&&active))
-  message.textContent=active?'Olá, Heitor! Tenho '+n+(n===1?' dia':' dias')+' por semana para treinar. Como funciona a consultoria online para essa rotina?':original
-  setContactLink()
-  statusLine.textContent=hint
+  compose()
  }
  $('.days').append(b)
 }

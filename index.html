@@ -12,9 +12,10 @@
 <link rel="icon" href="assets/h.webp">
 <link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/campanha.png" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=06.05">
+<link rel="stylesheet" href="style.css?v=06.29b">
 <script defer src="config.js?v=6"></script>
-<script defer src="app.js?v=06.05"></script>
+<script defer src="metal.js?v=06.29b"></script>
+<script defer src="app.js?v=06.29b"></script>
 </head>
 <body>
 <a class="skip" href="#sobre">Pular abertura</a>
@@ -22,7 +23,7 @@
 <a href="#inicio" aria-label="Heitor, início"><img src="assets/h.webp" alt="" width="54" height="54"></a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 <nav id="links"><a href="#sobre">Heitor</a><a href="#mfit">Método</a><a href="#consultoria">Consultoria</a></nav>
-<a href="#contato" class="talk">Contato <span aria-hidden="true">↗</span></a>
+<a href="#contato" class="talk">Fale comigo <span aria-hidden="true">↗</span></a>
 </header>
 <main>
 <div class="film" id="inicio">
@@ -63,60 +64,86 @@
   <use href="#source" filter="url(#grade)"/>
 </g>
   </svg><div class="flare" aria-hidden="true"></div></div>
+  <canvas id="metal" aria-hidden="true"></canvas>
   <div class="campaign-copy">
     <p>Consultoria esportiva online</p>
-    <h1 id="coach">Heitor<br>Felipe</h1>
-    <a class="btn" href="#mfit">Conheça o método <span aria-hidden="true">↓</span></a>
+    <h1 id="coach">Heitor <br>Felipe</h1>
+    <div class="actions">
+      <a class="btn" href="#mfit">Conheça o método <span aria-hidden="true">↘</span></a>
+      <button type="button" class="play" aria-haspopup="dialog"><i aria-hidden="true"></i>Ver filme <small>00:18</small></button>
+    </div>
   </div>
+  <a class="scroll-cue" href="#sobre" aria-label="Ir para a apresentação de Heitor"><i></i>Role para explorar</a>
 </section>
 <section id="sobre"><div class="portrait-panel">
 <div class="bio">
-<h2>Quem é <em>Heitor</em></h2>
-<div class="story"><p>Heitor é personal trainer e monta seu treino de acordo com a sua rotina.</p></div>
-<p>O que você quer alcançar? Quantos dias tem para treinar? Na consultoria online, Heitor acompanha o que você registra no MFIT e ajusta as séries e os exercícios à sua rotina.</p>
-<a href="#consultoria">Ver como funciona a revisão <span aria-hidden="true">↘</span></a>
+<div class="kicker">01 <i></i> Personal trainer</div>
+<h2>Quem é <br><em>Heitor</em></h2>
+<p>Meu ponto de partida é a sua semana. Quantos dias você tem para treinar? Onde treina? O que quer alcançar?</p>
+<p>Com essas respostas, monto seu treino no MFIT. A cada 15 dias, reviso o que você registrou e ajusto as próximas séries.</p>
+<a href="#consultoria">Conheça a revisão quinzenal <span aria-hidden="true">↘</span></a>
 </div>
-<figure><img width="1170" height="1398" src="assets/heitor-trofeus.jpeg" alt="Heitor Felipe segurando os troféus"></figure></div>
+<figure><img width="1170" height="1398" src="assets/heitor-trofeus.jpeg" alt="Heitor Felipe segurando os troféus" loading="lazy"></figure></div>
 </section>
 </div>
 <section id="mfit">
 <div class="tool">
+<div class="kicker">02 <i></i> Método</div>
 <h2>Treino no <em>MFIT</em></h2>
-<p>No aplicativo, você consulta o treino do dia e registra o que fez. Escolha o que quer explorar.</p>
+<p>Abra o aplicativo antes da primeira série. Seu treino do dia está ali.</p>
 <div class="options">
-<details name="mfit" open><summary>Exercícios</summary><p>Abra a lista que Heitor preparou para você. Confira quais exercícios fazer e quantas séries há em cada um.</p></details>
-<details name="mfit"><summary>Execução</summary><p>Antes de começar uma série, assista ao vídeo do exercício no MFIT. Reveja o movimento quando precisar.</p></details>
-<details name="mfit"><summary>Cargas</summary><p>Anote o peso usado em cada série. Na próxima sessão, consulte o histórico para comparar com o treino anterior.</p></details>
+<details name="mfit" open><summary>Exercícios</summary><p>Veja os exercícios que escolhi para você e quantas séries fazer em cada um.</p></details>
+<details name="mfit"><summary>Execução</summary><p>Assista ao vídeo de cada exercício e reveja o movimento sempre que precisar.</p></details>
+<details name="mfit"><summary>Cargas</summary><p>Anote a carga de cada série. No próximo treino, compare com o que você levantou da última vez.</p></details>
 </div>
 </div>
 <div class="reel">
+<div class="dial" aria-hidden="true"></div>
 <button type="button" class="spin" aria-label="Girar o monograma de Heitor"><video muted playsinline preload="none" poster="assets/h.webp" src="assets/assinatura.mp4" aria-hidden="true"></video></button>
 <button class="turn">Girar o H <span aria-hidden="true">↻</span></button>
 </div>
 </section>
+<div class="sprint" aria-hidden="true">
+  <div class="pace" lang="en">Built by<br>discipline.</div>
+  <div class="stride"><img loading="lazy" src="assets/corrida.webp" alt=""><img loading="lazy" src="assets/corrida.webp" alt=""><img loading="lazy" src="assets/corrida.webp" alt=""></div>
+</div>
 <section id="consultoria" class="scene">
 <div class="pinned">
 <div class="photos" aria-hidden="true"><img loading="lazy" src="assets/heitor-treino.jpeg" alt=""><img loading="lazy" src="assets/rua.jpeg" alt=""><img src="assets/heitor-trofeus.jpeg" alt=""></div>
 <div class="cycle">
-<h2>A cada 15 dias</h2>
+<div class="kicker">03 <i></i> Consultoria</div>
+<h2>A cada <em>15 dias</em></h2>
 <div class="steps" aria-live="polite">
-<article><h3>Registre</h3><p>Durante a quinzena, registre no MFIT as cargas que usou. Assim, Heitor acompanha o seu treino série por série.</p></article>
+<article><h3>Registre</h3><p>Salve as cargas no MFIT para que eu possa acompanhar seu treino série por série.</p></article>
 <article><h3>Atualize</h3><p>Ao completar 15 dias, envie fotos recentes do seu físico e atualize seu peso corporal.</p></article>
-<article><h3>Revisão</h3><p>Heitor compara seus registros com os da quinzena anterior e atualiza o treino para o próximo ciclo.</p></article>
+<article><h3>Revisão</h3><p>Comparo seus registros com os da quinzena anterior e ajusto o treino para o próximo ciclo.</p></article>
 </div>
-<div class="controls"><button aria-label="Etapa anterior">←</button><button aria-label="Próxima etapa">→</button></div><a class="btn" href="#contato">Quero começar <span aria-hidden="true">↘</span></a>
+<div class="controls"><button aria-label="Etapa anterior">←</button><button aria-label="Próxima etapa">→</button><span class="counter" aria-hidden="true"><b>01</b> / 03</span></div><a class="btn" href="#contato">Quero começar <span aria-hidden="true">↘</span></a>
 </div>
 </div>
 </section>
 <section id="contato">
-<div class="intro"><h2>Vamos <em>treinar?</em></h2><p>Quantos dias por semana você tem para treinar?</p>
-<div class="days" role="group" aria-label="Dias de treino por semana"></div></div>
-<div class="send"><img src="assets/heitor-trofeus.jpeg" alt="Heitor sorrindo">
-<div><p id="message" aria-live="polite">Olá, Heitor! Quero conhecer a consultoria online. Como posso começar?</p>
+<div class="intro">
+<div class="kicker">04 <i></i> Contato</div>
+<h2>Vamos <br><em>treinar?</em></h2>
+<p>Quantos dias por semana você pode treinar?</p>
+<div class="days" role="group" aria-label="Dias de treino por semana"></div>
+<p>Qual é seu objetivo?</p>
+<div class="goals" role="group" aria-label="Objetivo principal">
+<button aria-pressed="false">Ganhar força</button><button aria-pressed="false">Ganhar massa</button><button aria-pressed="false">Voltar a treinar</button>
+</div></div>
+<div class="send">
+<div><div class="recipient"><img src="assets/h.webp" alt=""> Heitor Felipe</div><p id="message" aria-live="polite">Olá, Heitor! Quero conhecer a consultoria online. Como posso começar?</p>
 <a class="btn" id="whatsapp" href="https://wa.me/5511952313921?text=Ol%C3%A1%2C%20Heitor%21%20Quero%20conhecer%20a%20consultoria%20online." rel="noopener noreferrer" target="_blank">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
 <button id="copy">Copiar mensagem</button>
 <p role="status" id="status">Você pode revisar a mensagem antes de enviar.</p></div></div>
 </section>
 </main>
 <footer><div><a href="#inicio" aria-label="Início"><img src="assets/h.webp" width="54" height="54" alt=""></a><p>Creative Direction — HAKO Studios</p><a href="#inicio">Voltar ao topo ↑</a></div><div class="name" aria-hidden="true">Heitor Felipe</div></footer>
+<dialog id="player" aria-label="Filme de campanha de Heitor Felipe">
+  <button class="close-film" type="button" autofocus>Fechar <span aria-hidden="true">×</span></button>
+  <video controls playsinline preload="none" aria-label="Heitor em treino e corrida, com os troféus e o monograma HF" aria-describedby="film-text"></video>
+  <p id="film-text" hidden>O filme abre com o retrato de Heitor e a frase em inglês Built by discipline. Cada série acompanha uma cena de treino. Cada passo mostra Heitor correndo. Cada dia destaca os troféus. No encerramento, o monograma vermelho e a assinatura Heitor Felipe, consultoria online.</p>
+  <a href="assets/heitor.mp4" target="_blank" rel="noopener" hidden>Ver vídeo em outra janela</a>
+</dialog>
 </body></html>
