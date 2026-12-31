@@ -1,0 +1,17 @@
+html{background:#080808}header{border:none;background:linear-gradient(#030303de,transparent);padding:26px 5vw}header .brand{font:12px M;letter-spacing:1.1px;text-transform:uppercase}header .brand:before{content:"";width:8px;height:8px;background:#ff3434;border-radius:50%;box-shadow:0 0 14px red}
+#inicio{height:200svh;position:relative;--p:0;--gap:0%;--turn:0deg;--veil:1}
+.stage{height:100svh;position:sticky;top:0;overflow:hidden;background:#090909}
+.gate{position:absolute;inset:0;z-index:2;cursor:grab;user-select:none;touch-action:pan-y;isolation:isolate}
+.gate:active{cursor:grabbing}.shutter{position:absolute;inset:0;background:linear-gradient(#0004,transparent 24%,#0003 66%,#000a),url(door.png) center center/cover;clip-path:inset(0 50% 0 0);transform:translateX(calc(-1 * var(--gap)))}.right{clip-path:inset(0 0 0 50%);transform:translateX(var(--gap))}
+.identity{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 3svh;opacity:var(--veil);transform:scale(calc(1 + .32 * var(--p)));pointer-events:none}
+.coin{width:min(31svh,26vw);aspect-ratio:1;position:relative;margin-bottom:3svh;filter:drop-shadow(0 12px 17px #000)}
+.coin img{width:113%;position:absolute;top:-4.15%;left:-6.1%;transform-origin:49.7% 48%;clip-path:circle(44.15% at 49.7% 48%);transform:rotate(var(--turn))}
+.coin img:first-child{animation:unlock 2.3s cubic-bezier(.17,.75,.27,1)}
+.coin img:last-child{clip-path:circle(31% at 49.7% 48%);transform:none}
+@keyframes unlock{from{transform:rotate(-180deg)}}
+h1{margin:0;text-align:center;font-size:min(11.6vw,16svh);line-height:1.1;background:linear-gradient(#fff 20%,#bebfc2 68%,#868688);background-clip:text;color:transparent;filter:drop-shadow(0 4px 12px #0009)}
+h1 small{display:block;font:normal .205em O;letter-spacing:.55em;text-indent:.55em;color:#fff}
+.motto{font:clamp(12px,1.05vw,19px) M;letter-spacing:.29em;display:flex;align-items:center;gap:18px;margin-top:1.7svh;text-shadow:0 2px 4px #000}
+.motto:before,.motto:after{content:"";background:#e92b31;width:45px;height:2px}
+.enter{position:absolute;bottom:5.5svh;left:50%;transform:translateX(-50%);display:flex;gap:13px;flex-direction:column;align-items:center;font:12px M;letter-spacing:1.6px;white-space:nowrap;opacity:var(--veil);text-shadow:0 2px 4px #000}
+.enter span{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--y);border-radius:100%;font:22px Arial;color:var(--y);transition:.3s}.enter:hover span{background:var(--y);color:#111}
